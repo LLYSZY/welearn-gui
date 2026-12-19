@@ -358,10 +358,8 @@ COURSE_INFO_URL = "https://welearn.sflep.com/student/course_info.aspx"
 import os as _os
 _SRC_DIR = _os.path.dirname(_os.path.abspath(__file__))
 if getattr(sys, 'frozen', False):
-    _DONATE_QR_PATH = _os.path.join(sys._MEIPASS, 'src', 'donate_qr.jpg')
     _MASCOT_PATH = _os.path.join(sys._MEIPASS, 'src', 'mascot.png')
 else:
-    _DONATE_QR_PATH = _os.path.join(_SRC_DIR, 'donate_qr.jpg')
     _MASCOT_PATH = _os.path.join(_SRC_DIR, 'mascot.png')
 
 _ANIM_FRAMES = [f"anim_{i}.png" for i in range(6)]
@@ -2380,7 +2378,6 @@ class WelearnApp:
 
         nav_items = [
             ("home", "🏠  主页"),
-            ("donate", "☕  赞助"),
             ("help", "📖  帮助"),
             ("settings", "⚙️  设置"),
         ]
@@ -2439,7 +2436,6 @@ class WelearnApp:
 
         self.pages = {}
         self._build_home_page()
-        self._build_donate_page()
         self._build_help_page()
         self._build_settings_page()
 
@@ -3068,56 +3064,6 @@ class WelearnApp:
         except Exception:
             pass
 
-    # ═══ 赞助页 ═══════════════════════════════════════
-    def _build_donate_page(self):
-        page = ctk.CTkFrame(self.content_area, fg_color="transparent")
-        self.pages["donate"] = page
-
-        container = ctk.CTkFrame(page)
-        container.pack(expand=True, padx=40, pady=30)
-
-        ctk.CTkLabel(container, text="支持作者",
-                     font=ctk.CTkFont(size=26, weight="bold")).pack(pady=(30, 20))
-
-        desc_labels = [
-            ("", 22),
-            ("", 22),
-            ("", 22),
-            ("", 22),
-            ("", 22),
-        ]
-        desc_text = (
-            "此程序为免费开源项目\n"
-            "如果你付了钱，请立刻退款！\n\n"
-            "如果喜欢本项目\n"
-            "可以微信赞赏送作者一杯咖啡 ☕\n\n"
-            "你的支持就是作者开发维护的动力"
-        )
-        ctk.CTkLabel(container, text=desc_text, font=ctk.CTkFont(size=15),
-                     justify="center", text_color="gray").pack(pady=(0, 25))
-
-        sep = ctk.CTkFrame(container, height=1, fg_color="gray")
-        sep.pack(fill="x", padx=60, pady=(0, 20))
-
-        try:
-            pil_qr = Image.open(_DONATE_QR_PATH)
-            qw = 300
-            qh = int(pil_qr.size[1] * (qw / pil_qr.size[0]))
-            pil_qr = pil_qr.resize((qw, qh), Image.LANCZOS)
-            qr_img = ctk.CTkImage(pil_qr, size=(qw, qh))
-            ctk.CTkLabel(container, image=qr_img, text="").pack(pady=(0, 10))
-        except Exception:
-            ctk.CTkLabel(container, text="(赞赏码图片未找到)",
-                        font=ctk.CTkFont(size=12), text_color="gray", height=280).pack(pady=(0, 10))
-
-        ctk.CTkLabel(container, text="微信扫码即可赞赏",
-                     font=ctk.CTkFont(size=13), text_color="gray").pack(pady=(0, 20))
-
-        ctk.CTkButton(container, text="下次一定", height=38, width=180,
-                      fg_color="#7f8c8d", hover_color="#6c7a7a",
-                      font=ctk.CTkFont(size=14),
-                      command=lambda: self._show_page("home")).pack(pady=(0, 30))
-
     # ═══ 帮助页 ═══════════════════════════════════════
     def _build_help_page(self):
         page = ctk.CTkFrame(self.content_area, fg_color="transparent")
@@ -3240,10 +3186,10 @@ class WelearnApp:
                      font=ctk.CTkFont(size=15, weight="bold")).pack(anchor="w", padx=20, pady=(10, 8))
         ctk.CTkLabel(container, text=f"当前版本: {VERSION_TAG}",
                      font=ctk.CTkFont(size=14), text_color="gray").pack(anchor="w", padx=20, pady=2)
-        ctk.CTkLabel(container, text=f"更新通道: GitHub · {APP_VERSION} · 免费开源",
+        ctk.CTkLabel(container, text=f"更新通道: GitHub · {APP_VERSION} · macOS 适配版（基于 xuebi0218/welearn-gui）",
                      font=ctk.CTkFont(size=12), text_color=("#94a3b8", "#64748b")
                      ).pack(anchor="w", padx=20, pady=(0, 2))
-        self.github_link = ctk.CTkButton(container, text="项目主页: github.com/xuebi0218/welearn-gui",
+        self.github_link = ctk.CTkButton(container, text="项目主页: github.com/LLYSZY/welearn-gui",
                                           font=ctk.CTkFont(size=13), fg_color="transparent",
                                           text_color="#3498db", hover_color=("gray80", "gray30"),
                                           anchor="w", height=28, width=320,
@@ -4079,13 +4025,13 @@ class WelearnApp:
 
     def _on_open_github(self):
         import webbrowser
-        webbrowser.open("https://github.com/xuebi0218/welearn-gui")
+        webbrowser.open("https://github.com/LLYSZY/welearn-gui")
 
     def _on_check_update(self):
         self._log("检查更新中...")
         try:
             resp = requests.get(
-                "https://api.github.com/repos/xuebi0218/welearn-gui/releases/latest",
+                "https://api.github.com/repos/LLYSZY/welearn-gui/releases/latest",
                 timeout=10)
             if resp.status_code == 200:
                 latest = resp.json()["tag_name"]
@@ -4098,7 +4044,6 @@ class WelearnApp:
     def _refresh_labels(self):
         # 刷新导航标签（保留图标）
         labels = {"home": ("🏠  主页", "🏠  Home"),
-                  "donate": ("☕  赞助", "☕  Donate"),
                   "help": ("📖  帮助", "📖  Help"),
                   "settings": ("⚙️  设置", "⚙️  Settings")}
         for key, (zh, en) in labels.items():

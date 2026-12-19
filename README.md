@@ -1,9 +1,9 @@
-# WeLearn-GUI
-[![Release](https://img.shields.io/github/v/release/xuebi0218/welearn-gui)]()
-[![License](https://img.shields.io/github/license/xuebi0218/welearn-gui)]()
+# WeLearn-GUI (macOS 适配版)
+[![Release](https://img.shields.io/github/v/release/LLYSZY/welearn-gui)]()
+[![License](https://img.shields.io/github/license/LLYSZY/welearn-gui)]()
 [![Python](https://img.shields.io/badge/python-3.8+-blue)]()
 
-> 一款面向高校 WE Learn 在线学习平台的可视化辅助学习工具，基于 CustomTkinter 图形界面实现课程学习自动化管理，全程本地运行，保障账号信息安全。
+> 本仓库 Fork 自开源项目 [xuebi0218/welearn-gui](https://github.com/xuebi0218/welearn-gui)，补充了 **macOS（Apple Silicon）独立 DMG 安装包**、Tk 9.0 触控板 60fps 平滑滚动与输入框穿透适配，以及若干停止/参数/状态逻辑修复。
 >
 ![界面](docs/ui_v36.png)
 
@@ -65,13 +65,18 @@ Pillow>=9.0
 
 ## 使用方法
 
-### 方式一：下载 exe（推荐）
+### 方式一：下载 macOS DMG 安装包（推荐）
 
-**点这里直接到最新版，不用自己找版本号：[下载最新版 exe](https://github.com/xuebi0218/welearn-gui/releases/latest)**
+**前往本仓库 Releases 下载最新版：[下载 macOS 安装包（DMG）](https://github.com/LLYSZY/welearn-gui/releases/latest)**
 
-进去在页面下方的 Assets 里点 `WelearnGUI-v4.x.exe`（30 MB 左右），下载完双击就能跑。
+1. 下载 `WelearnGUI-v4.5.0-macOS-arm64.dmg`（适用于 Apple Silicon M1/M2/M3/M4 Mac）。
+2. 双击打开 DMG，将 `WelearnGUI.app` 拖进 `Applications（应用程序）` 文件夹。
+3. 首次打开若 macOS 提示“无法验证开发者”或“已损坏”，在终端运行一行解除隔离属性即可正常打开：
+   ```bash
+   xattr -cr /Applications/WelearnGUI.app
+   ```
 
-> 别下 `Source code.zip`，那是源码不是程序，下错了会解压出一堆文件夹。
+> 如需 Windows `.exe` 版本，请前往上游原仓库 [xuebi0218/welearn-gui/releases](https://github.com/xuebi0218/welearn-gui/releases/latest) 下载。
 
 ### 方式二：源码运行
 
@@ -80,26 +85,11 @@ pip install customtkinter requests Pillow
 python src/welearn_gui.py
 ```
 
-### 视频教程
-
-两条 v4.5.0 实机录制的短片，直接点开就能看（也在 [v4.5.0 Releases](https://github.com/xuebi0218/welearn-gui/releases/tag/v4.5.0) 的 Assets 里）：
-
-- [使用教程（3 分 02 秒）](https://github.com/xuebi0218/welearn-gui/releases/download/v4.5.0/WeLearn-GUI-v4.5.0-tutorial.mp4) —— 新版主页、按小节勾选、高级设置、开跑收尾
-- [常见问题答疑（3 分 25 秒）](https://github.com/xuebi0218/welearn-gui/releases/download/v4.5.0/WeLearn-GUI-v4.5.0-faq.mp4) —— Cookie 怎么取、exe 被拦、源码怎么跑、常见报错
-
 ### 登录
 
 1. 浏览器访问 [welearn.sflep.com](https://welearn.sflep.com/) 并登录
-2. F12 → Network → 刷新页面 → 复制任意请求的 Cookie 值
+2. `Option + Command + I`（Windows 为 `F12`）→ Network → 刷新页面 → 复制任意请求的 Cookie 值
 3. 粘贴到软件 Cookie 输入框，点击登录
-
-### 交流群
-
-打不开 GitHub、下载慢、或者跑起来报错的，进群问，群里也放着最新的包：
-
-**群号 827947392**
-
-<img src="docs/qq_group.jpg" width="280" alt="交流群二维码">
 
 ## 常见问题
 
@@ -132,9 +122,10 @@ pyinstaller WelearnGUI.spec --clean
 
 ## 致谢
 
+- 上游原项目：[xuebi0218/welearn-gui](https://github.com/xuebi0218/welearn-gui)（MulanPSL-2.0）。
 - 界面立绘与动效取自开源桌宠素材 [@linxin666/dsh-pet](https://www.npmjs.com/package/@linxin666/dsh-pet)
   的 `whale-refined` 精灵图（BSD-3-Clause），仅取帧做界面装饰。
 
 ## 许可证
 
-MIT License
+遵循原仓库 [LICENSE](LICENSE)（MulanPSL-2.0）。
